@@ -1,0 +1,20 @@
+services:
+  portainer-notif:
+    image: ghcr.io/dhaevyd/portainer-notif:1.0.0  
+    container_name: portainer-notif
+    networks:
+      - proxy
+    restart: unless-stopped
+    environment:
+      - WEBHOOK_URL=${WEBHOOK_URL}   # Pass webhook URL from host env
+      - NODE_NAME=${HOSTNAME}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro  # Needed to access Docker events
+
+
+networks:
+  proxy:
+    external: true
+
+# docker build -t ghcr.io/dhaevyd/portainer-notif:1.0.0 .
+# docker push ghcr.io/dhaevyd/portainer-notif:1.0.0
